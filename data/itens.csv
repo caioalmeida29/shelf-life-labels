@@ -1,0 +1,16 @@
+id,nome,categoria,unidade,alergenos
+101,Frango desfiado cozido,Proteínas,Pote,
+102,Molho branco,Molhos,Pote,Leite|Trigo
+103,Arroz cozido,Guarnições,Cuba,
+104,Caldo de legumes,Bases,Balde,
+105,Feijão cozido,Guarnições,Pote,
+106,Massa fresca de ovos,Massas,Pacote,Ovo|Trigo
+107,Açúcar refinado (aberto),Secos,Pote,
+108,Creme de leite fresco (aberto),Laticínios,Pote,Leite
+109,Vinagrete,Molhos,Pote,
+110,Molho de tomate artesanal com manjericão e alho assado,Molhos,Balde,
+111,Maionese caseira,Molhos,Pote,Ovo
+112,Farinha de trigo (aberta),Secos,Pote,Trigo
+113,Queijo muçarela fatiado,Laticínios,Bandeja,Leite
+114,Calda de chocolate,Confeitaria,Pote,Leite|Soja
+115,Carne moída refogada com cebola pimentão e cheiro-verde da horta,Proteínas,Pote,

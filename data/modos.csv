@@ -1,0 +1,30 @@
+item_id,modo,dias,temperatura
+101,Refrigerado,3,Máx 5°C
+101,Congelado,30,-18°C
+101,Descongelado,2,Máx 5°C
+102,Refrigerado,3,Máx 5°C
+102,Congelado,30,-18°C
+102,Descongelado,1,Máx 5°C
+103,Refrigerado,3,Máx 5°C
+104,Refrigerado,4,Máx 5°C
+104,Congelado,60,-18°C
+104,Descongelado,2,Máx 5°C
+105,Refrigerado,3,Máx 5°C
+105,Congelado,30,-18°C
+105,Descongelado,2,Máx 5°C
+106,Refrigerado,2,Máx 5°C
+106,Congelado,30,-18°C
+106,Descongelado,1,Máx 5°C
+107,Ambiente,90,Local seco
+108,Refrigerado,3,Máx 5°C
+109,Refrigerado,2,Máx 5°C
+110,Refrigerado,4,Máx 5°C
+110,Congelado,60,-18°C
+110,Descongelado,2,Máx 5°C
+111,Refrigerado,2,Máx 4°C
+112,Ambiente,30,Local seco
+113,Refrigerado,5,Máx 5°C
+114,Refrigerado,7,Máx 5°C
+115,Refrigerado,2,Máx 5°C
+115,Congelado,30,-18°C
+115,Descongelado,1,Máx 5°C

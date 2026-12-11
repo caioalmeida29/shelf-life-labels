@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetas de Validade | cozinha</title>
+<link rel="stylesheet" href="style.css">
+<style id="estilo-pagina"></style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="logo" aria-hidden="true">EV</div>
+  <div class="marca">
+    <h1>Etiquetas de Validade</h1>
+    <div class="sub" id="sub-restaurante"></div>
+  </div>
+  <label class="seletor-loja">
+    <span>Unidade</span>
+    <select id="loja"></select>
+  </label>
+  <span class="selo">demonstração com dados fictícios</span>
+</header>
+
+<nav class="abas" role="tablist">
+  <button class="aba ativa" data-aba="imprimir" role="tab">Imprimir</button>
+  <button class="aba" data-aba="vencimentos" role="tab">Vencimentos <span class="contador" id="contador-aba"></span></button>
+  <button class="aba" data-aba="catalogo" role="tab">Catálogo</button>
+</nav>
+
+<main class="conteudo">
+
+  <!-- Imprimir etiqueta -->
+  <section class="tela ativa" id="tela-imprimir">
+    <div class="grade-imprimir">
+      <form class="cartao formulario" id="form" autocomplete="off" onsubmit="return false">
+        <h2>Nova etiqueta</h2>
+
+        <label class="campo">
+          <span>Item</span>
+          <select id="item"></select>
+        </label>
+
+        <div class="campo">
+          <span>Conservação</span>
+          <div class="chips" id="modos" role="radiogroup"></div>
+        </div>
+
+        <div class="linha-2">
+          <label class="campo">
+            <span>Manipulação</span>
+            <input type="date" id="manipulacao">
+          </label>
+          <label class="campo" id="campo-descong" hidden>
+            <span>Saiu do freezer em</span>
+            <input type="date" id="descongelamento">
+          </label>
+        </div>
+
+        <div class="linha-2">
+          <label class="campo">
+            <span>Responsável</span>
+            <select id="resp"></select>
+          </label>
+          <label class="campo">
+            <span>Cópias</span>
+            <input type="number" id="copias" min="1" max="10" value="1">
+          </label>
+        </div>
+
+        <div class="campo">
+          <span>Tamanho da etiqueta</span>
+          <div class="chips" id="tamanhos" role="radiogroup">
+            <button type="button" class="chip ativo" data-tamanho="60x60">60 × 60 mm</button>
+            <button type="button" class="chip" data-tamanho="60x50">60 × 50 mm</button>
+          </div>
+        </div>
+
+        <div class="calculo" id="calculo"></div>
+
+        <button type="button" class="btn-principal" id="btn-imprimir">Imprimir etiqueta</button>
+        <p class="dica">A impressão sai no tamanho real da etiqueta. Na demo, o botão abre a janela de impressão do navegador e registra a etiqueta no painel de vencimentos.</p>
+      </form>
+
+      <div class="cartao previa">
+        <div class="previa-topo">
+          <h2>Prévia</h2>
+          <span class="status-encaixe" id="status-encaixe"></span>
+        </div>
+        <div class="palco" id="palco">
+          <div class="etiqueta" id="etiqueta"></div>
+        </div>
+        <p class="aviso" id="aviso-encaixe" hidden></p>
+        <div class="atalhos">
+          <span>Experimente:</span>
+          <button type="button" class="link" data-exemplo="longo">nome longo</button>
+          <button type="button" class="link" data-exemplo="naocabe">nome que não cabe</button>
+          <button type="button" class="link" data-exemplo="descongelado">descongelado no limite</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Painel de vencimentos -->
+  <section class="tela" id="tela-vencimentos">
+    <div class="resumo" id="resumo"></div>
+    <div id="listas"></div>
+    <div class="cartao baixas">
+      <h3>Baixas recentes</h3>
+      <p class="descricao">Baixa errada? Desfaça aqui. O item volta para o painel do jeito que estava.</p>
+      <ul class="lista-baixas" id="lista-baixas"></ul>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section class="tela" id="tela-catalogo">
+    <div class="cartao">
+      <h2>Catálogo da cozinha</h2>
+      <p class="descricao">Cada item guarda a validade por modo de conservação. A etiqueta só oferece os modos cadastrados, então ninguém imprime "congelado" para um item que não pode ir ao freezer.</p>
+      <div class="tabela-rolagem">
+        <table class="tabela" id="tabela-catalogo"></table>
+      </div>
+    </div>
+    <p class="rodape-acoes"><button type="button" class="link" id="btn-restaurar">Restaurar dados de exemplo</button></p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-texto"></span>
+  <button type="button" id="toast-desfazer">Desfazer</button>
+</div>
+
+<div id="area-impressao" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

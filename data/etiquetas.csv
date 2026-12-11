@@ -1,0 +1,16 @@
+id,item_id,loja,modo,manipulacao,descongelamento,resp,baixa_motivo,baixa_em
+E001,109,Unidade Centro,Refrigerado,2026-03-07,,Turno manhã,,
+E002,111,Unidade Centro,Refrigerado,2026-03-08,,Turno manhã,,
+E003,103,Unidade Centro,Refrigerado,2026-03-07,,Turno tarde,,
+E004,102,Unidade Centro,Descongelado,2026-02-20,2026-03-09,Praça quente,,
+E005,101,Unidade Centro,Refrigerado,2026-03-09,,Praça quente,,
+E006,113,Unidade Centro,Refrigerado,2026-03-08,,Turno manhã,,
+E007,114,Unidade Centro,Refrigerado,2026-03-05,,Confeitaria,,
+E008,104,Unidade Centro,Congelado,2026-03-01,,Turno tarde,,
+E009,106,Unidade Centro,Refrigerado,2026-03-07,,Massas,usado,2026-03-09
+E010,101,Unidade Centro,Descongelado,2026-02-08,2026-03-09,Praça quente,,
+E011,105,Unidade Jardins,Refrigerado,2026-03-06,,Turno manhã,,
+E012,108,Unidade Jardins,Refrigerado,2026-03-08,,Confeitaria,,
+E013,110,Unidade Jardins,Refrigerado,2026-03-09,,Turno tarde,,
+E014,112,Unidade Jardins,Ambiente,2026-02-10,,Turno manhã,,
+E015,111,Unidade Jardins,Refrigerado,2026-03-06,,Turno manhã,perda,2026-03-08
