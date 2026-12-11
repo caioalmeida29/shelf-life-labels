@@ -1,5 +1,7 @@
 # Etiquetas de Validade
 
+[![testes](https://github.com/caioalmeida29/shelf-life-labels/actions/workflows/testes.yml/badge.svg)](https://github.com/caioalmeida29/shelf-life-labels/actions/workflows/testes.yml)
+
 Ferramenta de etiquetas de validade para a cozinha de restaurante. Quem
 manipula um preparo escolhe o item e o modo de conservação, a validade sai
 calculada, a etiqueta térmica é impressa no tamanho certo e o pote entra num
