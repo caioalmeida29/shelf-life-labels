@@ -133,11 +133,15 @@
     const regra = M.modoDe(item, form.modo);
     const curta = (iso) => (iso ? M.br(iso).slice(0, 6) + iso.slice(2, 4) : "");
     const dias = calc.ok ? `${calc.dias} ${calc.dias === 1 ? "dia" : "dias"}` : "?";
-    const linhasNome = enc.status === "nao_cabe" ? [item.nome.toUpperCase()] : enc.linhas;
+    // Não cabe: mostra o nome na menor fonte; o que passa do limite de linhas
+    // aparece riscado, para a prévia mostrar o porquê em vez de só dizer.
+    const linhasNome = enc.status === "nao_cabe" && !enc.linhas.length ? [item.nome.toUpperCase()] : enc.linhas;
+    const sobra = (i) => enc.status === "nao_cabe" && (!enc.linhas.length || i >= enc.maxLinhas);
     const tem = (x) => enc.mantidos.includes(x);
     return `
       <div class="etq-topo"><span>${esc(loja)}</span><span>1 ${esc(item.unidade)}</span></div>
-      <div class="etq-nome" style="font-size:${enc.fonte}mm">${linhasNome.map((l) => `<div>${esc(l)}</div>`).join("")}</div>
+      <div class="etq-nome" style="font-size:${enc.fonte}mm">${linhasNome.map((l, i) =>
+        sobra(i) ? `<div class="etq-sobra" title="Linha que não entra nesta etiqueta">${esc(l)}</div>` : `<div>${esc(l)}</div>`).join("")}</div>
       <div class="etq-l"><b>${esc(form.modo.toUpperCase())}</b> · Validade: ${dias}</div>
       <div class="etq-l">Manip.: ${curta(p.manip)}${p.desc ? ` · Descong.: ${curta(p.desc)}` : ""}</div>
       <div class="etq-venc">VENC: ${calc.ok ? M.br(calc.vencimento) : "--/--/----"}</div>

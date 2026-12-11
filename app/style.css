@@ -158,7 +158,11 @@ h3 { font-size: 15px; font-weight: 650; margin-bottom: 10px; }
 .etq-alerg { white-space: normal; font-weight: 700; }
 .etq-venc { font-size: 4.2mm; font-weight: 700; line-height: 5.4mm; height: 5.4mm; }
 .etiqueta.estourada { outline: 0.5mm dashed var(--critico); }
-.etiqueta.estourada .etq-nome { white-space: normal; color: var(--critico); }
+.etiqueta.estourada .etq-nome { white-space: normal; }
+.etiqueta.estourada .etq-sobra {
+  color: var(--critico); text-decoration: line-through; text-decoration-thickness: 0.3mm;
+  background: color-mix(in srgb, var(--critico) 10%, transparent);
+}
 
 #area-impressao { display: none; }
 

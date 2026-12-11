@@ -100,7 +100,7 @@ PYTHONPATH=src python -m etiquetas etiqueta --item 102 --modo Refrigerado
 PYTHONPATH=src python -m etiquetas etiqueta --item 101 --modo Descongelado \
     --manipulacao 2026-02-08 --descongelamento 2026-03-09           # validade cortada
 PYTHONPATH=src python -m etiquetas etiqueta --item 115 --tamanho 60x50  # não cabe
-PYTHONPATH=src python -m unittest discover -s tests -v                # 32 testes
+PYTHONPATH=src python -m unittest discover -s tests -v                # 33 testes
 ```
 
 Os testes cobrem as bordas que fazem a etiqueta ser confiável: virada de mês e
@@ -119,7 +119,7 @@ shelf-life-labels/
 ├─ app/                ← a ferramenta (abra index.html)
 ├─ src/etiquetas/      ← motor de regras em Python, com CLI
 ├─ data/               ← catálogo, modos de conservação e etiquetas em CSV
-├─ tests/              ← unittest (stdlib), 32 testes
+├─ tests/              ← unittest (stdlib), 33 testes
 └─ docs/               ← design.md e screenshots
 ```
 

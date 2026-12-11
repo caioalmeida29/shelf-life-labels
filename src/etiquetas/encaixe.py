@@ -110,15 +110,25 @@ def ajustar(nome: str, alergenos=(), tamanho: str = "60x60") -> Encaixe:
                 status = OK if (fonte == FONTES_NOME[0] and not removidos) else AJUSTADO
                 return Encaixe(status, fonte, linhas, mantidos, removidos, round(altura, 1))
 
+    # Não coube: devolve o nome quebrado na menor fonte, para a prévia mostrar
+    # o que entra e o que sobra, e o aviso diz o porquê em número.
+    piso = FONTES_NOME[-1]
+    linhas = quebrar(nome, dim["largura"], piso)
+    if linhas is None:
+        motivo = "tem uma palavra que não cabe numa linha nem com a menor fonte legível"
+        linhas = ()
+    else:
+        motivo = (f"precisa de {len(linhas)} linhas mesmo com a menor fonte legível, "
+                  f"e esta etiqueta comporta {dim['max_linhas_nome']} para o VENC ficar à vista")
     return Encaixe(
         NAO_CABE,
-        FONTES_NOME[-1],
-        (),
+        piso,
+        linhas,
         (),
         ORDEM_SACRIFICIO,
         0.0,
         aviso=(
-            f"O nome não cabe na etiqueta {tamanho} nem com a menor fonte legível. "
+            f"O nome não cabe na etiqueta {tamanho}: {motivo}. "
             "Cadastre um nome mais curto ou use a etiqueta maior."
         ),
     )

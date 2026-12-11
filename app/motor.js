@@ -103,10 +103,17 @@
         }
       }
     }
+    // Não coube: devolve o nome quebrado na menor fonte (a prévia mostra o que
+    // entra e o que sobra) e o aviso diz o porquê em número.
+    const piso = FONTES_NOME[FONTES_NOME.length - 1];
+    const quebradas = quebrar(n, dim.largura, piso);
+    const motivo = quebradas
+      ? `precisa de ${quebradas.length} linhas mesmo com a menor fonte legível, e esta etiqueta comporta ${dim.maxLinhasNome} para o VENC ficar à vista`
+      : "tem uma palavra que não cabe numa linha nem com a menor fonte legível";
     return {
-      status: "nao_cabe", fonte: FONTES_NOME[FONTES_NOME.length - 1], linhas: [], mantidos: [],
+      status: "nao_cabe", fonte: piso, linhas: quebradas || [], maxLinhas: dim.maxLinhasNome, mantidos: [],
       removidos: ORDEM_SACRIFICIO.slice(),
-      aviso: `O nome não cabe na etiqueta ${tamanho} nem com a menor fonte legível. Cadastre um nome mais curto ou use a etiqueta maior.`,
+      aviso: `O nome não cabe na etiqueta ${tamanho}: ${motivo}. Cadastre um nome mais curto ou use a etiqueta maior.`,
     };
   }
 

@@ -39,6 +39,15 @@ class TestEncaixe(unittest.TestCase):
         self.assertEqual(pequena.status, NAO_CABE)
         self.assertIn("não cabe", pequena.aviso)
 
+    def test_nao_cabe_explica_quantas_linhas_faltam(self):
+        nome = "Carne moída refogada com cebola pimentão e cheiro-verde da horta"
+        pequena = ajustar(nome, (), "60x50")
+        # a prévia mostra o nome na menor fonte: o que cabe e o que sobra
+        self.assertEqual(pequena.fonte_nome, FONTES_NOME[-1])
+        self.assertEqual(len(pequena.linhas_nome), 3)
+        self.assertIn("precisa de 3 linhas", pequena.aviso)
+        self.assertIn("comporta 2", pequena.aviso)
+
     def test_palavra_maior_que_a_linha_nao_e_cortada(self):
         self.assertIsNone(quebrar("A" * 40, 56.0, 3.2))
         self.assertEqual(ajustar("X" * 40, (), "60x60").status, NAO_CABE)
